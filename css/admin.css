@@ -1,0 +1,509 @@
+/* ==========================================
+   Admin Panel Specific Styles
+   ========================================== */
+
+.admin-profile {
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--gray-light);
+    background: var(--gradient-dark);
+}
+
+.admin-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 4rem;
+}
+
+.admin-profile h3,
+.admin-profile p {
+    color: var(--white);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #DC3545, #C82333);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================
+   Section Header with Actions
+   ========================================== */
+.section-header-with-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   Recent Activity
+   ========================================== */
+.recent-activity {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+}
+
+.recent-activity h2 {
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================
+   Admin Order Card
+   ========================================== */
+.admin-order-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.admin-order-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.order-header-full {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.order-info {
+    flex: 1;
+}
+
+.order-customer {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.order-customer i {
+    margin-right: 0.5rem;
+    color: var(--primary-color);
+}
+
+.order-phone {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.order-phone i {
+    margin-right: 0.5rem;
+}
+
+.order-location-btn {
+    padding: 0.5rem 1rem;
+    background: var(--gradient-secondary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.order-location-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.order-type-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+}
+
+.order-type-badge.regular {
+    background: #D4EDDA;
+    color: #155724;
+}
+
+.order-type-badge.special {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.order-weight-info {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--light);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.order-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-edit {
+    background: var(--gradient-secondary);
+    color: var(--white);
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, #DC3545, #C82333);
+    color: var(--white);
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    color: var(--white);
+}
+
+.btn-print {
+    background: var(--gradient-dark);
+    color: var(--white);
+}
+
+.btn-complete {
+    background: var(--gradient-primary);
+    color: var(--white);
+}
+
+/* ==========================================
+   Customer Card
+   ========================================== */
+.customer-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.customer-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.customer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.customer-info h3 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.customer-email {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.customer-email i {
+    margin-right: 0.5rem;
+}
+
+.subscription-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.subscription-badge.active {
+    background: #D4EDDA;
+    color: #155724;
+}
+
+.subscription-badge.inactive {
+    background: #F8D7DA;
+    color: #721C24;
+}
+
+.customer-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.customer-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.customer-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* ==========================================
+   Review Card
+   ========================================== */
+.admin-review-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.admin-review-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.review-header-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.review-customer-info h4 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.review-rating-large {
+    display: flex;
+    gap: 0.25rem;
+    color: var(--warning);
+    font-size: 1.5rem;
+}
+
+.review-date-admin {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* ==========================================
+   Complaint Card
+   ========================================== */
+.complaint-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.complaint-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.complaint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.complaint-status {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.complaint-status.pending {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.complaint-status.resolved {
+    background: #D4EDDA;
+    color: #155724;
+}
+
+/* ==========================================
+   Counters Grid
+   ========================================== */
+.counters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.counter-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.counter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.counter-card h3 {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+}
+
+.counter-value {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.counter-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.counter-note {
+    background: var(--light);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--info);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.counter-note i {
+    color: var(--info);
+    font-size: 1.5rem;
+    margin-top: 4px;
+}
+
+/* ==========================================
+   Data Table
+   ========================================== */
+.data-table {
+    width: 100%;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    background: var(--gradient-secondary);
+    color: var(--white);
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.data-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.data-table tr:hover {
+    background: var(--light);
+}
+
+/* ==========================================
+   Responsive Design
+   ========================================== */
+@media (max-width: 768px) {
+    .section-header-with-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .quick-actions {
+        width: 100%;
+    }
+    
+    .quick-actions button {
+        flex: 1;
+    }
+    
+    .counters-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .order-actions,
+    .customer-actions {
+        width: 100%;
+    }
+    
+    .btn-sm {
+        flex: 1;
+        justify-content: center;
+    }
+}

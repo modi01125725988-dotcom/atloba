@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Etlob Ya Fandem</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-user-shield"></i>
+                    <span class="logo-text">
+                        <span class="en">Admin Panel</span>
+                        <span class="ar">لوحة تحكم المسؤول</span>
+                    </span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span class="en">Home</span>
+                    </a>
+                    <button class="btn-danger" id="adminLogoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="en">Logout</span>
+                        <span class="ar">تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>Administrator</h3>
+                <p>Full Access</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-section="admin-overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>
+                        <span class="en">Overview</span>
+                        <span class="ar">نظرة عامة</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="admin-orders">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>
+                        <span class="en">Manage Orders</span>
+                        <span class="ar">إدارة الطلبات</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="admin-customers">
+                    <i class="fas fa-users"></i>
+                    <span>
+                        <span class="en">Manage Customers</span>
+                        <span class="ar">إدارة العملاء</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="admin-reviews">
+                    <i class="fas fa-star"></i>
+                    <span>
+                        <span class="en">Manage Reviews</span>
+                        <span class="ar">إدارة التقييمات</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="admin-complaints">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>
+                        <span class="en">Complaints</span>
+                        <span class="ar">الشكاوى</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="admin-counters">
+                    <i class="fas fa-chart-line"></i>
+                    <span>
+                        <span class="en">Counters</span>
+                        <span class="ar">العدادات</span>
+                    </span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="admin-overview" class="content-section active">
+                <div class="section-header-with-actions">
+                    <h1>
+                        <span class="en">Admin Dashboard</span>
+                        <span class="ar">لوحة تحكم المسؤول</span>
+                    </h1>
+                    <div class="quick-actions">
+                        <button class="btn-primary" onclick="exportAllToExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            <span class="en">Export All</span>
+                        </button>
+                        <button class="btn-secondary" onclick="printAllOrders()">
+                            <i class="fas fa-print"></i>
+                            <span class="en">Print Orders</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #FF6B35, #FF8C66);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminTotalCustomers">0</h3>
+                            <p>
+                                <span class="en">Total Customers</span>
+                                <span class="ar">إجمالي العملاء</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #004E89, #1A6BA8);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminTotalOrders">0</h3>
+                            <p>
+                                <span class="en">Total Orders</span>
+                                <span class="ar">إجمالي الطلبات</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #28A745, #34D058);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminCompletedOrders">0</h3>
+                            <p>
+                                <span class="en">Completed Orders</span>
+                                <span class="ar">الطلبات المكتملة</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #FFC107, #FFD54F);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminPendingOrders">0</h3>
+                            <p>
+                                <span class="en">Pending Orders</span>
+                                <span class="ar">الطلبات المعلقة</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #17A2B8, #4FC3DC);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminTotalReviews">0</h3>
+                            <p>
+                                <span class="en">Total Reviews</span>
+                                <span class="ar">إجمالي التقييمات</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #DC3545, #E74C3C);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminPendingComplaints">0</h3>
+                            <p>
+                                <span class="en">Pending Complaints</span>
+                                <span class="ar">الشكاوى المعلقة</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h2>
+                        <span class="en">Recent Orders</span>
+                        <span class="ar">الطلبات الأخيرة</span>
+                    </h2>
+                    <div id="adminRecentOrders"></div>
+                </div>
+            </section>
+
+            <!-- Manage Orders Section -->
+            <section id="admin-orders" class="content-section">
+                <div class="section-header-with-actions">
+                    <h1>
+                        <span class="en">Manage Orders</span>
+                        <span class="ar">إدارة الطلبات</span>
+                    </h1>
+                    <div class="quick-actions">
+                        <button class="btn-primary" onclick="exportOrdersToExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            <span class="en">Export Excel</span>
+                        </button>
+                        <button class="btn-secondary" onclick="printAllOrders()">
+                            <i class="fas fa-print"></i>
+                            <span class="en">Print All</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="orders-filter">
+                    <button class="filter-btn active" data-filter="all" onclick="filterAdminOrders('all')">
+                        <span class="en">All</span>
+                    </button>
+                    <button class="filter-btn" data-filter="pending" onclick="filterAdminOrders('pending')">
+                        <span class="en">Pending</span>
+                    </button>
+                    <button class="filter-btn" data-filter="in_progress" onclick="filterAdminOrders('in_progress')">
+                        <span class="en">In Progress</span>
+                    </button>
+                    <button class="filter-btn" data-filter="completed" onclick="filterAdminOrders('completed')">
+                        <span class="en">Completed</span>
+                    </button>
+                    <button class="filter-btn" data-filter="cancelled" onclick="filterAdminOrders('cancelled')">
+                        <span class="en">Cancelled</span>
+                    </button>
+                </div>
+                
+                <div id="adminOrdersList"></div>
+            </section>
+
+            <!-- Manage Customers Section -->
+            <section id="admin-customers" class="content-section">
+                <div class="section-header-with-actions">
+                    <h1>
+                        <span class="en">Manage Customers</span>
+                        <span class="ar">إدارة العملاء</span>
+                    </h1>
+                    <div class="quick-actions">
+                        <button class="btn-primary" onclick="exportCustomersToExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            <span class="en">Export Excel</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="adminCustomersList"></div>
+            </section>
+
+            <!-- Manage Reviews Section -->
+            <section id="admin-reviews" class="content-section">
+                <div class="section-header-with-actions">
+                    <h1>
+                        <span class="en">Manage Reviews</span>
+                        <span class="ar">إدارة التقييمات</span>
+                    </h1>
+                    <div class="quick-actions">
+                        <button class="btn-primary" onclick="exportReviewsToExcel()">
+                            <i class="fas fa-file-excel"></i>
+                            <span class="en">Export Excel</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="adminReviewsList"></div>
+            </section>
+
+            <!-- Complaints Section -->
+            <section id="admin-complaints" class="content-section">
+                <h1>
+                    <span class="en">Manage Complaints</span>
+                    <span class="ar">إدارة الشكاوى</span>
+                </h1>
+                
+                <div id="adminComplaintsList">
+                    <p class="no-data">
+                        <span class="en">No complaints yet</span>
+                        <span class="ar">لا توجد شكاوى بعد</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Counters Section -->
+            <section id="admin-counters" class="content-section">
+                <h1>
+                    <span class="en">Manage Counters</span>
+                    <span class="ar">إدارة العدادات</span>
+                </h1>
+                
+                <div class="counters-grid">
+                    <div class="counter-card">
+                        <h3>
+                            <span class="en">Total Customers</span>
+                            <span class="ar">إجمالي العملاء</span>
+                        </h3>
+                        <div class="counter-value" id="counterTotalCustomers">0</div>
+                        <div class="counter-actions">
+                            <button class="btn-sm btn-primary" onclick="incrementCounterManual('total_customers')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="counter-card">
+                        <h3>
+                            <span class="en">Total Orders</span>
+                            <span class="ar">إجمالي الطلبات</span>
+                        </h3>
+                        <div class="counter-value" id="counterTotalOrders">0</div>
+                        <div class="counter-actions">
+                            <button class="btn-sm btn-primary" onclick="incrementCounterManual('total_orders')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="counter-card">
+                        <h3>
+                            <span class="en">Completed Orders</span>
+                            <span class="ar">الطلبات المكتملة</span>
+                        </h3>
+                        <div class="counter-value" id="counterCompletedOrders">0</div>
+                        <div class="counter-actions">
+                            <button class="btn-sm btn-primary" onclick="incrementCounterManual('completed_orders')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="counter-card">
+                        <h3>
+                            <span class="en">Satisfied Customers</span>
+                            <span class="ar">العملاء الراضين</span>
+                        </h3>
+                        <div class="counter-value" id="counterSatisfiedCustomers">0</div>
+                        <div class="counter-actions">
+                            <button class="btn-sm btn-primary" onclick="incrementCounterManual('satisfied_customers')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="counter-note">
+                    <i class="fas fa-info-circle"></i>
+                    <p>
+                        <span class="en">Note: Counters can only increase. They never decrease to maintain accurate lifetime statistics.</span>
+                        <span class="ar">ملاحظة: العدادات تزيد فقط ولا تنقص أبداً للحفاظ على الإحصائيات الدقيقة.</span>
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Order Modal -->
+    <div class="modal" id="editOrderModal">
+        <div class="modal-content">
+            <span class="close" data-modal="editOrderModal">&times;</span>
+            <h2>
+                <span class="en">Edit Order</span>
+                <span class="ar">تعديل الطلب</span>
+            </h2>
+            <form id="editOrderForm">
+                <input type="hidden" id="editOrderId">
+                
+                <div class="form-group">
+                    <label>
+                        <span class="en">Order Status</span>
+                        <span class="ar">حالة الطلب</span>
+                    </label>
+                    <select id="editOrderStatus" required>
+                        <option value="pending">Pending / معلق</option>
+                        <option value="in_progress">In Progress / قيد التنفيذ</option>
+                        <option value="completed">Completed / مكتمل</option>
+                        <option value="cancelled">Cancelled / ملغي</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <span class="en">Order Details</span>
+                        <span class="ar">تفاصيل الطلب</span>
+                    </label>
+                    <textarea id="editOrderDetails" rows="4" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i>
+                    <span class="en">Save Changes</span>
+                    <span class="ar">حفظ التغييرات</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Print Template (Hidden) -->
+    <div id="printTemplate" style="display: none;">
+        <style>
+            @media print {
+                body { font-family: Arial, sans-serif; }
+                .print-header { text-align: center; margin-bottom: 30px; }
+                .print-order { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; page-break-inside: avoid; }
+                .print-order h3 { margin: 0 0 10px 0; }
+                .print-order p { margin: 5px 0; }
+            }
+        </style>
+        <div class="print-header">
+            <h1>Etlob Ya Fandem - Orders Report</h1>
+            <p>Generated on: <span id="printDate"></span></p>
+        </div>
+        <div id="printContent"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+/* ==========================================
+   Dashboard Specific Styles
+   ========================================== */
+
+body {
+    background: var(--light);
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 70px;
+}
+
+/* ==========================================
+   Sidebar
+   ========================================== */
+.sidebar {
+    width: 280px;
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    position: fixed;
+    left: 0;
+    top: 70px;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.user-profile {
+    padding: 2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--gray-light);
+}
+
+.user-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 4rem;
+}
+
+.user-profile h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.user-profile p {
+    font-size: 0.9rem;
+    color: var(--gray);
+}
+
+.sidebar-nav {
+    padding: 1rem 0;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.5rem;
+    color: var(--dark);
+    text-decoration: none;
+    transition: var(--transition);
+    border-left: 4px solid transparent;
+}
+
+.sidebar-link:hover {
+    background: var(--light);
+    border-left-color: var(--primary-color);
+}
+
+.sidebar-link.active {
+    background: var(--light);
+    border-left-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.sidebar-link i {
+    font-size: 1.2rem;
+    width: 24px;
+    text-align: center;
+}
+
+/* ==========================================
+   Main Content
+   ========================================== */
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 2rem;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.content-section h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--dark);
+}
+
+/* ==========================================
+   Stats Grid
+   ========================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-card .stat-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.stat-content h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.stat-content p {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+/* ==========================================
+   Subscription Status
+   ========================================== */
+.subscription-status {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+.subscription-inactive {
+    text-align: center;
+}
+
+.subscription-inactive i {
+    font-size: 4rem;
+    color: var(--warning);
+    margin-bottom: 1rem;
+}
+
+.subscription-inactive h3 {
+    margin-bottom: 1rem;
+}
+
+.subscription-inactive p {
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+}
+
+.subscription-active {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.subscription-active i {
+    font-size: 3rem;
+    color: var(--success);
+}
+
+.subscription-info {
+    flex: 1;
+}
+
+.subscription-info h3 {
+    color: var(--success);
+    margin-bottom: 0.5rem;
+}
+
+.subscription-details {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.subscription-detail {
+    text-align: center;
+}
+
+.subscription-detail strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* ==========================================
+   Recent Orders
+   ========================================== */
+.recent-orders {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+}
+
+.recent-orders h2 {
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================
+   Order Form
+   ========================================== */
+.order-form-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    max-width: 800px;
+}
+
+.location-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem;
+    background: var(--light);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.location-info i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.order-time-info {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--light);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--info);
+}
+
+.order-time-info i {
+    font-size: 1.5rem;
+    color: var(--info);
+    margin-top: 4px;
+}
+
+.order-time-info p {
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================
+   Orders List
+   ========================================== */
+.orders-filter {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--gray-light);
+    background: var(--white);
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.filter-btn.active {
+    background: var(--gradient-primary);
+    border-color: var(--primary-color);
+    color: var(--white);
+}
+
+.order-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1rem;
+    transition: var(--transition);
+}
+
+.order-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.order-id {
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.order-status {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.order-status.pending {
+    background: #FFF3CD;
+    color: #856404;
+}
+
+.order-status.in_progress {
+    background: #D1ECF1;
+    color: #0C5460;
+}
+
+.order-status.completed {
+    background: #D4EDDA;
+    color: #155724;
+}
+
+.order-status.cancelled {
+    background: #F8D7DA;
+    color: #721C24;
+}
+
+.order-body {
+    margin-bottom: 1rem;
+}
+
+.order-details {
+    color: var(--gray);
+    margin-bottom: 1rem;
+}
+
+.order-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.order-meta i {
+    margin-right: 0.5rem;
+}
+
+.order-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   Subscription Plan
+   ========================================== */
+.subscription-plan {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    max-width: 600px;
+    text-align: center;
+}
+
+.plan-header {
+    margin-bottom: 2rem;
+}
+
+.plan-header i {
+    font-size: 4rem;
+    color: var(--warning);
+    margin-bottom: 1rem;
+}
+
+.plan-price {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin: 2rem 0;
+}
+
+.plan-features {
+    list-style: none;
+    text-align: left;
+    margin: 2rem 0;
+}
+
+.plan-features li {
+    padding: 0.75rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.plan-features i {
+    color: var(--success);
+    margin-top: 4px;
+}
+
+.btn-large {
+    padding: 1.25rem 3rem;
+    font-size: 1.2rem;
+}
+
+/* ==========================================
+   Review Form
+   ========================================== */
+.review-form-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+    max-width: 800px;
+}
+
+.rating-input {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 2rem;
+    margin: 1rem 0;
+}
+
+.rating-input i {
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--gray-light);
+}
+
+.rating-input i:hover,
+.rating-input i.fas {
+    color: var(--warning);
+}
+
+.review-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1rem;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.review-rating {
+    display: flex;
+    gap: 0.25rem;
+    color: var(--warning);
+}
+
+.review-date {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.review-comment {
+    color: var(--dark);
+    line-height: 1.8;
+}
+
+/* ==========================================
+   Profile Form
+   ========================================== */
+.profile-form-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    max-width: 600px;
+}
+
+/* ==========================================
+   No Data Message
+   ========================================== */
+.no-data {
+    text-align: center;
+    padding: 3rem;
+    color: var(--gray);
+    font-size: 1.1rem;
+}
+
+/* ==========================================
+   Responsive Design
+   ========================================== */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-280px);
+        transition: var(--transition);
+    }
+    
+    .sidebar.mobile-active {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 1rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .subscription-plan {
+        padding: 2rem;
+    }
+    
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .content-section h1 {
+        font-size: 1.5rem;
+    }
+    
+    .orders-filter {
+        flex-direction: column;
+    }
+    
+    .filter-btn {
+        width: 100%;
+    }
+}

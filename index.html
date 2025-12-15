@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etlob Ya Fandem - Order Anything, Anytime</title>
+    <meta name="description" content="Professional delivery service - Order anything from supermarkets, pharmacies, electronics and more delivered to your doorstep">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span class="logo-text">
+                        <span class="en">Etlob Ya Fandem</span>
+                        <span class="ar">اطلب يا فندم</span>
+                    </span>
+                </div>
+                <div class="nav-links">
+                    <a href="#home" class="nav-link">
+                        <span class="en">Home</span>
+                        <span class="ar">الرئيسية</span>
+                    </a>
+                    <a href="#services" class="nav-link">
+                        <span class="en">Services</span>
+                        <span class="ar">الخدمات</span>
+                    </a>
+                    <a href="#pricing" class="nav-link">
+                        <span class="en">Pricing</span>
+                        <span class="ar">الأسعار</span>
+                    </a>
+                    <a href="#contact" class="nav-link">
+                        <span class="en">Contact</span>
+                        <span class="ar">اتصل بنا</span>
+                    </a>
+                    <button class="btn-primary" id="loginBtn">
+                        <span class="en">Login</span>
+                        <span class="ar">تسجيل الدخول</span>
+                    </button>
+                    <button class="btn-secondary" id="signupBtn">
+                        <span class="en">Sign Up</span>
+                        <span class="ar">تسجيل جديد</span>
+                    </button>
+                </div>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-link">
+            <span class="en">Home</span> / <span class="ar">الرئيسية</span>
+        </a>
+        <a href="#services" class="mobile-link">
+            <span class="en">Services</span> / <span class="ar">الخدمات</span>
+        </a>
+        <a href="#pricing" class="mobile-link">
+            <span class="en">Pricing</span> / <span class="ar">الأسعار</span>
+        </a>
+        <a href="#contact" class="mobile-link">
+            <span class="en">Contact</span> / <span class="ar">اتصل بنا</span>
+        </a>
+        <button class="btn-primary btn-block" onclick="document.getElementById('loginBtn').click()">
+            <span class="en">Login</span> / <span class="ar">تسجيل الدخول</span>
+        </button>
+        <button class="btn-secondary btn-block" onclick="document.getElementById('signupBtn').click()">
+            <span class="en">Sign Up</span> / <span class="ar">تسجيل جديد</span>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title">
+                    <span class="en">Order Anything, We Deliver Everything!</span>
+                    <span class="ar">اطلب أي حاجة، نوصلك كل حاجة!</span>
+                </h1>
+                <p class="hero-subtitle">
+                    <span class="en">Save your time and effort - Order from supermarkets, pharmacies, markets, electronics stores and more!</span>
+                    <span class="ar">وفر وقتك ومجهودك - اطلب من السوبر ماركت، الصيدلية، السوق، محلات الكهرباء وأكتر!</span>
+                </p>
+                <p class="hero-subtitle">
+                    <span class="en">We bring everything to your doorstep with speed and professionalism</span>
+                    <span class="ar">نوصلك كل حاجة لحد باب البيت بسرعة واحترافية</span>
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-hero btn-primary-large" id="orderNowBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>
+                            <span class="en">Order Now</span>
+                            <span class="ar">اطلب دلوقتي</span>
+                        </span>
+                    </button>
+                    <button class="btn-hero btn-secondary-large" id="subscribeNowBtn">
+                        <i class="fas fa-crown"></i>
+                        <span>
+                            <span class="en">Subscribe Now</span>
+                            <span class="ar">اشترك دلوقتي</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" data-counter="total_customers">0</div>
+                    <div class="stat-label">
+                        <span class="en">Happy Customers</span>
+                        <span class="ar">عميل سعيد</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-number" data-counter="total_orders">0</div>
+                    <div class="stat-label">
+                        <span class="en">Total Orders</span>
+                        <span class="ar">إجمالي الطلبات</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number" data-counter="completed_orders">0</div>
+                    <div class="stat-label">
+                        <span class="en">Completed Orders</span>
+                        <span class="ar">طلبات مكتملة</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-number" data-counter="satisfied_customers">0</div>
+                    <div class="stat-label">
+                        <span class="en">Satisfied Clients</span>
+                        <span class="ar">عملاء راضين</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="en">What Can You Order?</span>
+                    <span class="ar">إيه اللي تقدر تطلبه؟</span>
+                </h2>
+                <p>
+                    <span class="en">We deliver anything you need within reach - Fast, reliable, and professional</span>
+                    <span class="ar">نوصلك أي حاجة محتاجها في المتناول - بسرعة وأمان واحترافية</span>
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Supermarket</span>
+                        <span class="ar">السوبر ماركت</span>
+                    </h3>
+                    <p>
+                        <span class="en">All your grocery needs delivered fresh to your home</span>
+                        <span class="ar">كل احتياجاتك من البقالة توصلك طازة لحد البيت</span>
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Pharmacy</span>
+                        <span class="ar">الصيدلية</span>
+                    </h3>
+                    <p>
+                        <span class="en">Medicines and healthcare products delivered quickly and safely</span>
+                        <span class="ar">الأدوية ومنتجات الصحة توصلك بسرعة وأمان</span>
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Local Markets</span>
+                        <span class="ar">الأسواق المحلية</span>
+                    </h3>
+                    <p>
+                        <span class="en">Fresh vegetables, fruits, and local products from the market</span>
+                        <span class="ar">خضار وفواكه طازة ومنتجات محلية من السوق</span>
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Electronics</span>
+                        <span class="ar">الكهرباء والإلكترونيات</span>
+                    </h3>
+                    <p>
+                        <span class="en">Electronic tools, appliances, and accessories delivered fast</span>
+                        <span class="ar">أدوات كهربائية وإلكترونية ومستلزمات توصل بسرعة</span>
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Anything Else</span>
+                        <span class="ar">أي حاجة تانية</span>
+                    </h3>
+                    <p>
+                        <span class="en">Whatever you need, just ask and we'll deliver it!</span>
+                        <span class="ar">أي حاجة محتاجها، اطلبها وهنوصلهالك!</span>
+                    </p>
+                </div>
+                
+                <div class="service-card highlight-card">
+                    <div class="service-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Weight Policy</span>
+                        <span class="ar">سياسة الوزن</span>
+                    </h3>
+                    <p>
+                        <span class="en">Orders from 0-20 KG: Standard pricing</span>
+                        <span class="ar">طلبات من 0-20 كيلو: السعر العادي</span>
+                    </p>
+                    <p class="highlight-text">
+                        <span class="en">Orders over 20 KG: Premium pricing applies</span>
+                        <span class="ar">طلبات أكتر من 20 كيلو: سعر خاص أعلى</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="en">Subscription Plans</span>
+                    <span class="ar">باقات الاشتراك</span>
+                </h2>
+                <p>
+                    <span class="en">Choose the best plan for your needs and enjoy unlimited convenience</span>
+                    <span class="ar">اختار الباقة المناسبة ليك واستمتع بالراحة والسهولة</span>
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Monthly Subscription -->
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">
+                        <span class="en">Most Popular</span>
+                        <span class="ar">الأكثر طلباً</span>
+                    </div>
+                    <div class="pricing-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Monthly Subscription</span>
+                        <span class="ar">الاشتراك الشهري</span>
+                    </h3>
+                    <div class="pricing-price">
+                        <span class="currency">200</span>
+                        <span class="en">EGP/Month</span>
+                        <span class="ar">جنيه/شهر</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">3 Daily Orders</span>
+                                <span class="ar">3 طلبات يومياً</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">Free Home Delivery</span>
+                                <span class="ar">توصيل مجاني للمنزل</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">Up to 20 KG per order</span>
+                                <span class="ar">حتى 20 كيلو للطلب</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">Priority Support</span>
+                                <span class="ar">دعم ذو أولوية</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">Track Your Orders</span>
+                                <span class="ar">تتبع طلباتك</span>
+                            </span>
+                        </li>
+                    </ul>
+                    <button class="btn-pricing" onclick="document.getElementById('subscribeNowBtn').click()">
+                        <span class="en">Subscribe Now</span>
+                        <span class="ar">اشترك الآن</span>
+                    </button>
+                </div>
+
+                <!-- Working Hours -->
+                <div class="pricing-card">
+                    <div class="pricing-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Working Hours</span>
+                        <span class="ar">ساعات العمل</span>
+                    </h3>
+                    <div class="working-hours">
+                        <div class="hours-item">
+                            <div class="hours-time">
+                                <i class="fas fa-sun"></i>
+                                <span>9:00 AM - 12:00 AM</span>
+                            </div>
+                            <div class="hours-label">
+                                <span class="en">Regular Hours</span>
+                                <span class="ar">الساعات العادية</span>
+                            </div>
+                            <p>
+                                <span class="en">Standard pricing applies</span>
+                                <span class="ar">السعر العادي</span>
+                            </p>
+                        </div>
+                        <div class="hours-item special">
+                            <div class="hours-time">
+                                <i class="fas fa-moon"></i>
+                                <span>12:00 AM - 9:00 AM</span>
+                            </div>
+                            <div class="hours-label">
+                                <span class="en">Special Hours</span>
+                                <span class="ar">ساعات خاصة</span>
+                            </div>
+                            <p class="highlight-text">
+                                <span class="en">Premium pricing for night orders</span>
+                                <span class="ar">سعر خاص للطلبات الليلية</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pricing-note">
+                <i class="fas fa-info-circle"></i>
+                <p>
+                    <span class="en">All prices include VAT. Premium pricing applies for orders over 20 KG and during special hours (12 AM - 9 AM)</span>
+                    <span class="ar">جميع الأسعار تشمل الضريبة. سعر خاص للطلبات أكثر من 20 كيلو وخلال الساعات الخاصة (12 ص - 9 ص)</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="en">Why Choose Etlob Ya Fandem?</span>
+                    <span class="ar">ليه تختار اطلب يا فندم؟</span>
+                </h2>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Super Fast Delivery</span>
+                        <span class="ar">توصيل سريع جداً</span>
+                    </h3>
+                    <p>
+                        <span class="en">Your orders delivered in record time to your doorstep</span>
+                        <span class="ar">طلباتك توصل في وقت قياسي لحد باب البيت</span>
+                    </p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Safe & Secure</span>
+                        <span class="ar">آمن ومضمون</span>
+                    </h3>
+                    <p>
+                        <span class="en">Your orders are handled with care and professionalism</span>
+                        <span class="ar">طلباتك بتتعامل بعناية واحترافية</span>
+                    </p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>
+                        <span class="en">24/7 Support</span>
+                        <span class="ar">دعم على مدار الساعة</span>
+                    </h3>
+                    <p>
+                        <span class="en">Our team is always ready to help you anytime</span>
+                        <span class="ar">فريقنا جاهز دايماً لمساعدتك في أي وقت</span>
+                    </p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>
+                        <span class="en">Best Prices</span>
+                        <span class="ar">أفضل الأسعار</span>
+                    </h3>
+                    <p>
+                        <span class="en">Competitive prices with excellent service quality</span>
+                        <span class="ar">أسعار منافسة مع جودة خدمة ممتازة</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>
+                    <span class="en">Contact Us</span>
+                    <span class="ar">تواصل معنا</span>
+                </h2>
+                <p>
+                    <span class="en">We're here to help you 24/7 - Reach out to our team anytime!</span>
+                    <span class="ar">احنا هنا لمساعدتك على مدار الساعة - تواصل مع فريقنا في أي وقت!</span>
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Engineer Youssef Samy -->
+                <div class="contact-card">
+                    <div class="contact-header">
+                        <div class="contact-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>
+                            <span class="en">Engineer Youssef Samy</span>
+                            <span class="ar">المهندس يوسف سامي</span>
+                        </h3>
+                        <p class="contact-title">
+                            <span class="en">Chief Executive Officer</span>
+                            <span class="ar">المدير التنفيذي</span>
+                        </p>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="https://wa.me/201234567890" target="_blank" class="contact-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="contact-btn facebook">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://m.me/" target="_blank" class="contact-btn messenger">
+                            <i class="fab fa-facebook-messenger"></i>
+                            <span>Messenger</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Engineer Mahmoud Helal -->
+                <div class="contact-card">
+                    <div class="contact-header">
+                        <div class="contact-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h3>
+                            <span class="en">Engineer Mahmoud Helal</span>
+                            <span class="ar">المهندس محمود هلال</span>
+                        </h3>
+                        <p class="contact-title">
+                            <span class="en">Technical Director</span>
+                            <span class="ar">المدير التقني</span>
+                        </p>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="https://wa.me/201234567891" target="_blank" class="contact-btn whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="contact-btn facebook">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://m.me/" target="_blank" class="contact-btn messenger">
+                            <i class="fab fa-facebook-messenger"></i>
+                            <span>Messenger</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-section">
+                <h3>
+                    <span class="en">Payment Methods</span>
+                    <span class="ar">طرق الدفع</span>
+                </h3>
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>
+                            <span class="en">Cash on Delivery</span>
+                            <span class="ar">الدفع عند الاستلام</span>
+                        </span>
+                    </div>
+                    <div class="payment-method vodafone">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Vodafone Cash</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>
+                        <span class="en">About Us</span>
+                        <span class="ar">من نحن</span>
+                    </h4>
+                    <p>
+                        <span class="en">Etlob Ya Fandem is your trusted delivery partner for all your daily needs. We deliver anything, anytime!</span>
+                        <span class="ar">اطلب يا فندم هو شريكك الموثوق للتوصيل لكل احتياجاتك اليومية. نوصل أي حاجة، في أي وقت!</span>
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>
+                        <span class="en">Quick Links</span>
+                        <span class="ar">روابط سريعة</span>
+                    </h4>
+                    <ul>
+                        <li><a href="#home"><span class="en">Home</span> / <span class="ar">الرئيسية</span></a></li>
+                        <li><a href="#services"><span class="en">Services</span> / <span class="ar">الخدمات</span></a></li>
+                        <li><a href="#pricing"><span class="en">Pricing</span> / <span class="ar">الأسعار</span></a></li>
+                        <li><a href="#contact"><span class="en">Contact</span> / <span class="ar">اتصل بنا</span></a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>
+                        <span class="en">Working Hours</span>
+                        <span class="ar">ساعات العمل</span>
+                    </h4>
+                    <p>
+                        <span class="en">Regular: 9:00 AM - 12:00 AM</span><br>
+                        <span class="ar">عادي: 9 صباحاً - 12 منتصف الليل</span>
+                    </p>
+                    <p>
+                        <span class="en">Special: 12:00 AM - 9:00 AM</span><br>
+                        <span class="ar">خاص: 12 منتصف الليل - 9 صباحاً</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>
+                    <span class="en">© 2026 Etlob Ya Fandem. All rights reserved.</span>
+                    <span class="ar">© 2026 اطلب يا فندم. جميع الحقوق محفوظة.</span>
+                </p>
+                <p>
+                    <span class="en">Designed by Engineer Mahmoud Helal</span>
+                    <span class="ar">تصميم المهندس محمود هلال</span>
+                    |
+                    <span class="en">CEO: Engineer Youssef Samy</span>
+                    <span class="ar">المدير التنفيذي: المهندس يوسف سامي</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" data-modal="loginModal">&times;</span>
+            <h2>
+                <span class="en">Login</span>
+                <span class="ar">تسجيل الدخول</span>
+            </h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>
+                        <span class="en">Email Address</span>
+                        <span class="ar">البريد الإلكتروني</span>
+                    </label>
+                    <input type="email" id="loginEmail" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span class="en">Password</span>
+                        <span class="ar">كلمة المرور</span>
+                    </label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span class="en">Login</span>
+                    <span class="ar">دخول</span>
+                </button>
+                <p class="form-footer">
+                    <span class="en">Don't have an account?</span>
+                    <span class="ar">ليس لديك حساب؟</span>
+                    <a href="#" id="switchToSignup">
+                        <span class="en">Sign Up</span>
+                        <span class="ar">سجل الآن</span>
+                    </a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close" data-modal="signupModal">&times;</span>
+            <h2>
+                <span class="en">Create Account</span>
+                <span class="ar">إنشاء حساب جديد</span>
+            </h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label>
+                        <span class="en">Full Name</span>
+                        <span class="ar">الاسم الكامل</span>
+                    </label>
+                    <input type="text" id="signupName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span class="en">Email Address</span>
+                        <span class="ar">البريد الإلكتروني</span>
+                    </label>
+                    <input type="email" id="signupEmail" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span class="en">Phone Number</span>
+                        <span class="ar">رقم الهاتف</span>
+                    </label>
+                    <input type="tel" id="signupPhone" required placeholder="+20 123 456 7890">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span class="en">Password</span>
+                        <span class="ar">كلمة المرور</span>
+                    </label>
+                    <input type="password" id="signupPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span class="en">Create Account</span>
+                    <span class="ar">إنشاء الحساب</span>
+                </button>
+                <p class="form-footer">
+                    <span class="en">Already have an account?</span>
+                    <span class="ar">لديك حساب بالفعل؟</span>
+                    <a href="#" id="switchToLogin">
+                        <span class="en">Login</span>
+                        <span class="ar">سجل دخول</span>
+                    </a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <span class="close" data-modal="adminLoginModal">&times;</span>
+            <h2>
+                <span class="en">Admin Access</span>
+                <span class="ar">دخول المسؤول</span>
+            </h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label>
+                        <span class="en">Admin Code</span>
+                        <span class="ar">كود الأدمن</span>
+                    </label>
+                    <input type="text" id="adminCode" required placeholder="Enter admin code">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <span class="en">Password</span>
+                        <span class="ar">كلمة المرور</span>
+                    </label>
+                    <input type="password" id="adminPassword" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span class="en">Access Admin Panel</span>
+                    <span class="ar">دخول لوحة التحكم</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hidden Customer Dashboard Link -->
+    <a href="dashboard.html" id="dashboardLink" style="display: none;"></a>
+    <a href="admin.html" id="adminLink" style="display: none;"></a>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - Etlob Ya Fandem</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span class="logo-text">
+                        <span class="en">Etlob Ya Fandem</span>
+                        <span class="ar">اطلب يا فندم</span>
+                    </span>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span class="en">Home</span>
+                    </a>
+                    <button class="btn-primary" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="en">Logout</span>
+                        <span class="ar">تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 id="userName">Loading...</h3>
+                <p id="userEmail">email@example.com</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-section="overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>
+                        <span class="en">Overview</span>
+                        <span class="ar">نظرة عامة</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="new-order">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>
+                        <span class="en">New Order</span>
+                        <span class="ar">طلب جديد</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="my-orders">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>
+                        <span class="en">My Orders</span>
+                        <span class="ar">طلباتي</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="subscription">
+                    <i class="fas fa-crown"></i>
+                    <span>
+                        <span class="en">Subscription</span>
+                        <span class="ar">الاشتراك</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="reviews">
+                    <i class="fas fa-star"></i>
+                    <span>
+                        <span class="en">Reviews</span>
+                        <span class="ar">التقييمات</span>
+                    </span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="profile">
+                    <i class="fas fa-user-cog"></i>
+                    <span>
+                        <span class="en">Profile</span>
+                        <span class="ar">الملف الشخصي</span>
+                    </span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h1>
+                    <span class="en">Dashboard Overview</span>
+                    <span class="ar">نظرة عامة على لوحة التحكم</span>
+                </h1>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #FF6B35, #FF8C66);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalOrdersCount">0</h3>
+                            <p>
+                                <span class="en">Total Orders</span>
+                                <span class="ar">إجمالي الطلبات</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #28A745, #34D058);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedOrdersCount">0</h3>
+                            <p>
+                                <span class="en">Completed</span>
+                                <span class="ar">المكتملة</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #FFC107, #FFD54F);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="inProgressOrdersCount">0</h3>
+                            <p>
+                                <span class="en">In Progress</span>
+                                <span class="ar">قيد التنفيذ</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #17A2B8, #4FC3DC);">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="pendingOrdersCount">0</h3>
+                            <p>
+                                <span class="en">Pending</span>
+                                <span class="ar">معلقة</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subscription Status -->
+                <div class="subscription-status" id="subscriptionStatus">
+                    <div class="subscription-inactive">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>
+                            <span class="en">No Active Subscription</span>
+                            <span class="ar">لا يوجد اشتراك نشط</span>
+                        </h3>
+                        <p>
+                            <span class="en">Subscribe now to enjoy 3 daily orders with free delivery!</span>
+                            <span class="ar">اشترك الآن للاستمتاع ب 3 طلبات يومية مع توصيل مجاني!</span>
+                        </p>
+                        <button class="btn-primary" onclick="showSection('subscription')">
+                            <i class="fas fa-crown"></i>
+                            <span class="en">Subscribe Now</span>
+                            <span class="ar">اشترك الآن</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="recent-orders">
+                    <h2>
+                        <span class="en">Recent Orders</span>
+                        <span class="ar">الطلبات الأخيرة</span>
+                    </h2>
+                    <div id="recentOrdersList">
+                        <p class="no-data">
+                            <span class="en">No orders yet. Place your first order now!</span>
+                            <span class="ar">لا توجد طلبات بعد. اطلب طلبك الأول الآن!</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- New Order Section -->
+            <section id="new-order" class="content-section">
+                <h1>
+                    <span class="en">Place New Order</span>
+                    <span class="ar">طلب جديد</span>
+                </h1>
+                
+                <div class="order-form-container">
+                    <form id="newOrderForm">
+                        <div class="form-group">
+                            <label>
+                                <span class="en">Order Details</span>
+                                <span class="ar">تفاصيل الطلب</span>
+                            </label>
+                            <textarea id="orderDetails" rows="5" required placeholder="Describe what you want to order... / اكتب تفاصيل طلبك..."></textarea>
+                            <small>
+                                <span class="en">Please provide detailed description of your order</span>
+                                <span class="ar">الرجاء تقديم وصف تفصيلي لطلبك</span>
+                            </small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <span class="en">Estimated Weight</span>
+                                <span class="ar">الوزن التقريبي</span>
+                            </label>
+                            <select id="orderWeight" required>
+                                <option value="">Select weight / اختر الوزن</option>
+                                <option value="0-5kg">0-5 KG</option>
+                                <option value="5-10kg">5-10 KG</option>
+                                <option value="10-20kg">10-20 KG</option>
+                                <option value="20+kg">Over 20 KG (Premium Pricing / سعر خاص)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <span class="en">Delivery Location</span>
+                                <span class="ar">موقع التوصيل</span>
+                            </label>
+                            <div class="location-info" id="locationInfo">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span id="locationText">Detecting location... / جاري تحديد الموقع...</span>
+                            </div>
+                            <button type="button" class="btn-secondary" id="updateLocationBtn">
+                                <i class="fas fa-sync"></i>
+                                <span class="en">Update Location</span>
+                                <span class="ar">تحديث الموقع</span>
+                            </button>
+                        </div>
+                        
+                        <div class="order-time-info">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <p>
+                                    <strong>
+                                        <span class="en">Working Hours:</span>
+                                        <span class="ar">ساعات العمل:</span>
+                                    </strong>
+                                </p>
+                                <p>
+                                    <span class="en">Regular: 9:00 AM - 12:00 AM (Standard Pricing)</span>
+                                    <span class="ar">عادي: 9 ص - 12 م (السعر العادي)</span>
+                                </p>
+                                <p>
+                                    <span class="en">Special: 12:00 AM - 9:00 AM (Premium Pricing)</span>
+                                    <span class="ar">خاص: 12 م - 9 ص (سعر خاص)</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i>
+                            <span class="en">Place Order</span>
+                            <span class="ar">إرسال الطلب</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- My Orders Section -->
+            <section id="my-orders" class="content-section">
+                <h1>
+                    <span class="en">My Orders</span>
+                    <span class="ar">طلباتي</span>
+                </h1>
+                
+                <div class="orders-filter">
+                    <button class="filter-btn active" data-filter="all">
+                        <span class="en">All</span>
+                        <span class="ar">الكل</span>
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <span class="en">Completed</span>
+                        <span class="ar">المكتملة</span>
+                    </button>
+                    <button class="filter-btn" data-filter="in_progress">
+                        <span class="en">In Progress</span>
+                        <span class="ar">قيد التنفيذ</span>
+                    </button>
+                    <button class="filter-btn" data-filter="pending">
+                        <span class="en">Pending</span>
+                        <span class="ar">معلقة</span>
+                    </button>
+                </div>
+                
+                <div id="ordersList">
+                    <p class="no-data">
+                        <span class="en">Loading orders...</span>
+                        <span class="ar">جاري تحميل الطلبات...</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Subscription Section -->
+            <section id="subscription" class="content-section">
+                <h1>
+                    <span class="en">Subscription Management</span>
+                    <span class="ar">إدارة الاشتراك</span>
+                </h1>
+                
+                <div class="subscription-plan">
+                    <div class="plan-header">
+                        <i class="fas fa-crown"></i>
+                        <h2>
+                            <span class="en">Monthly Subscription</span>
+                            <span class="ar">الاشتراك الشهري</span>
+                        </h2>
+                    </div>
+                    
+                    <div class="plan-price">
+                        <span class="price">200</span>
+                        <span class="currency">
+                            <span class="en">EGP/Month</span>
+                            <span class="ar">جنيه/شهر</span>
+                        </span>
+                    </div>
+                    
+                    <ul class="plan-features">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">3 Daily Orders</span>
+                                <span class="ar">3 طلبات يومياً</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">Free Home Delivery</span>
+                                <span class="ar">توصيل مجاني للمنزل</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">Up to 20 KG per order</span>
+                                <span class="ar">حتى 20 كيلو للطلب</span>
+                            </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>
+                                <span class="en">Priority Support</span>
+                                <span class="ar">دعم ذو أولوية</span>
+                            </span>
+                        </li>
+                    </ul>
+                    
+                    <div id="subscriptionAction">
+                        <button class="btn-primary btn-large" id="activateSubscriptionBtn">
+                            <i class="fas fa-crown"></i>
+                            <span class="en">Activate Subscription</span>
+                            <span class="ar">تفعيل الاشتراك</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews" class="content-section">
+                <h1>
+                    <span class="en">My Reviews</span>
+                    <span class="ar">تقييماتي</span>
+                </h1>
+                
+                <div class="review-form-container">
+                    <h3>
+                        <span class="en">Add New Review</span>
+                        <span class="ar">إضافة تقييم جديد</span>
+                    </h3>
+                    <form id="reviewForm">
+                        <div class="form-group">
+                            <label>
+                                <span class="en">Rating</span>
+                                <span class="ar">التقييم</span>
+                            </label>
+                            <div class="rating-input" id="ratingInput">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="ratingValue" value="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <span class="en">Your Review</span>
+                                <span class="ar">تقييمك</span>
+                            </label>
+                            <textarea id="reviewComment" rows="4" required placeholder="Share your experience... / شارك تجربتك..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i>
+                            <span class="en">Submit Review</span>
+                            <span class="ar">إرسال التقييم</span>
+                        </button>
+                    </form>
+                </div>
+                
+                <div id="reviewsList">
+                    <p class="no-data">
+                        <span class="en">Loading reviews...</span>
+                        <span class="ar">جاري تحميل التقييمات...</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <h1>
+                    <span class="en">Profile Settings</span>
+                    <span class="ar">إعدادات الملف الشخصي</span>
+                </h1>
+                
+                <div class="profile-form-container">
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label>
+                                <span class="en">Full Name</span>
+                                <span class="ar">الاسم الكامل</span>
+                            </label>
+                            <input type="text" id="profileName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <span class="en">Email Address</span>
+                                <span class="ar">البريد الإلكتروني</span>
+                            </label>
+                            <input type="email" id="profileEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <span class="en">Phone Number</span>
+                                <span class="ar">رقم الهاتف</span>
+                            </label>
+                            <input type="tel" id="profilePhone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <span class="en">New Password (leave empty to keep current)</span>
+                                <span class="ar">كلمة مرور جديدة (اتركها فارغة للاحتفاظ بالحالية)</span>
+                            </label>
+                            <input type="password" id="profilePassword" placeholder="••••••••">
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i>
+                            <span class="en">Save Changes</span>
+                            <span class="ar">حفظ التغييرات</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
